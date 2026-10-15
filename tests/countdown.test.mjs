@@ -41,7 +41,7 @@ test("stays at zero at and after the deadline", () => {
 test("offsets refer to the same absolute instant", () => {
   const now = Date.parse("2026-12-31T21:00:00Z");
   assert.deepEqual(
-    getTimeRemaining(DEFAULT_COUNTDOWN.targetDate, now),
+    getTimeRemaining("2027-01-01T00:00:00+02:00", now),
     getTimeRemaining("2026-12-31T22:00:00Z", now),
   );
 });
