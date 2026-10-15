@@ -20,7 +20,7 @@ export function CountdownTimer({ remaining }: CountdownTimerProps) {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1 }}
-        className="relative mt-10 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-3 motion-safe:duration-700 motion-safe:delay-75 motion-reduce:animate-none sm:mt-[52px]">
+        className="relative mt-10 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-3 motion-safe:duration-700 motion-safe:delay-75 motion-reduce:animate-none sm:mt-13">
       <div className="mb-3 flex items-center justify-between px-px">
         <span className="font-mono text-sm tracking-[1px] text-[#97a2b4] sm:text-xl sm:tracking-[1.25px]">
           {completed ? "VALMIINA TULEVAAN" : "AIKAA LÄHTÖPÄIVÄÄN JÄLJELLÄ"}

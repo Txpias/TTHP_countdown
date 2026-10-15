@@ -235,7 +235,7 @@ function Letter({
         </span>
       ))}
       <span
-        className="relative inline-block text-[var(--ex-face)]"
+        className="relative inline-block text-(--ex-face)"
         style={{ transform: layerTransform(0, depth, step, REST_LIGHT, 0) }}
       >
         {char}

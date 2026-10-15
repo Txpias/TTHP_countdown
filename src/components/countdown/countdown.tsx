@@ -5,7 +5,7 @@ import { CountdownDate } from "./countdown-date";
 import { CountdownHero } from "./countdown-hero";
 import { CountdownTimer } from "./countdown-timer";
 import { useCountdown } from "./use-countdown";
-import { TthpLogoVideo } from "../tthp-logo-video";
+import { TthpLogoVideo } from "../tthp/tthp-logo-video";
 
 export function Countdown() {
   const remaining = useCountdown(DEFAULT_COUNTDOWN.targetDate);
@@ -20,7 +20,6 @@ export function Countdown() {
       <CountdownHero title={DEFAULT_COUNTDOWN.title} completed={completed} />
       <CountdownTimer remaining={remaining} />
       <CountdownDate targetDate={DEFAULT_COUNTDOWN.targetDate} />
-
       <div role="status" className="sr-only">
         {completed ? "Ajastin on päättynyt. Odotus on ohi." : ""}
       </div>
