@@ -16,7 +16,7 @@ export default function Header() {
         <motion.span
           initial={{ opacity: 0, x: -500, rotateY: -1440 }}
           animate={{ opacity: 1, x: 0, rotateY: 0}}
-          transition={{ duration: 1, type:"tween" }}
+          transition={{ duration: 2 }}
         >
           <TthpLogo className="size-24 animate-pulse!" />
         </motion.span>
