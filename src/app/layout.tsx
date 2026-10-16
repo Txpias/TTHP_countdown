@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Ensilumet Countdown",
   description:
-    "Lähtölaskenta Rukan ensilumille. Seuraa kuinka monta päivää on jäljellä ennen kuin Rukalla räjähtää!",
+    "Seuraa kuinka monta päivää on jäljellä ennen kuin Rukalla räjähtää!",
   applicationName: "Ruka ensilumet Countdown",
   icons: {
     icon: "/tthp-logo.svg",
