@@ -22,7 +22,7 @@ export function CountdownDate({ targetDate }: { targetDate: string }) {
       </span>
       <span className="flex items-center gap-2">
         <Clock9 className="size-5 text-muted-foreground" aria-hidden="true" />
-        <time dateTime={targetDate}>{date.toLocaleTimeString("fi-FI", { hour: "numeric", minute: "2-digit" })}</time>
+        <time dateTime={targetDate}>{date.toLocaleTimeString("fi-FI", { hour: "numeric", minute: "2-digit",timeZone: "Europe/Helsinki", })}</time>
       </span>
     </motion.div>
   );
