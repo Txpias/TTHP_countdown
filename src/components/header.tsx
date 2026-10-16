@@ -18,7 +18,7 @@ export default function Header() {
           animate={{ opacity: 1, x: 0, rotateY: 0}}
           transition={{ duration: 2 }}
         >
-          <TthpLogo className="size-24 animate-pulse!" />
+          <TthpLogo className="size-24 animate-pulse" />
         </motion.span>
       </Link>
     </motion.header>

@@ -42,13 +42,13 @@ export function CountdownHero({ title, completed }: CountdownHeroProps) {
           </>
         ) : (
           <>
-          <motion.span
-            initial={{ opacity: 0, z: -200 }}
-            animate={{ opacity: 1, z: 0 }}
-            transition={{ delay: 1, duration: 2 }}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1, duration: 0.8 }}
           >
             <SwooshText text={title} />
-          </motion.span>
+          </motion.div>
           </>
         )}
       </h1>

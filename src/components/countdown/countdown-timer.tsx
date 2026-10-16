@@ -16,12 +16,13 @@ export function CountdownTimer({ remaining }: CountdownTimerProps) {
   const completed = remaining?.isComplete ?? false;
 
   return (
-    <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1 }}
+    <div 
         className="relative mt-10 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-3 motion-safe:duration-700 motion-safe:delay-75 motion-reduce:animate-none sm:mt-13">
-      <div className="mb-3 flex items-center justify-between px-px">
+      <motion.div
+        initial={{ opacity: 0, y: 50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1, duration: 0.8 }}
+      className="mb-3 flex items-center justify-between px-px">
         <span className="font-mono text-sm tracking-[1px] text-[#97a2b4] sm:text-xl sm:tracking-[1.25px]">
           {completed ? "VALMIINA TULEVAAN" : "AIKAA LÄHTÖPÄIVÄÄN JÄLJELLÄ"}
         </span>
@@ -29,12 +30,12 @@ export function CountdownTimer({ remaining }: CountdownTimerProps) {
           <span className="size-1.25 rounded-full bg-[#68a9ff]" />
           {completed ? "PERILLÄ" : "LIVE"}
         </span>
-      </div>
+      </motion.div>
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.5 }}
+        transition={{ delay: 1.5, duration: 0.8 }}
         className="grid grid-cols-4 border border-[#252d3a] bg-[#0b0f16b8] shadow-[0_12px_40px_#00000030] backdrop-blur-[5px]"
         role="timer"
         aria-live="off"
@@ -47,7 +48,7 @@ export function CountdownTimer({ remaining }: CountdownTimerProps) {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{delay: 1.5 + units.findIndex(u => u.key === key) * 0.1}}
+              transition={{delay: 1.5 + units.findIndex(u => u.key === key) * 0.1, duration: 0.8 }}
               className={`flex min-w-0 flex-col items-center justify-center px-1.25 py-5.75 sm:px-3 sm:py-7 ${isSeconds ? "bg-[linear-gradient(145deg,#0a1a30,#0a1220)]" : ""} ${key !== "days" ? "border-l border-[#252d3a]" : ""}`}
               key={key}
             >
@@ -67,7 +68,7 @@ export function CountdownTimer({ remaining }: CountdownTimerProps) {
           );
         })}
       </motion.div>
-    </motion.div>
+    </div>
   );
 }
 
