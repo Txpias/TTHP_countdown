@@ -16,39 +16,47 @@ export function CountdownHero({ title, completed }: CountdownHeroProps) {
       >
         {completed ? (
           <>
-          <span className="hidden sm:inline-block">
-              Odotus on ohi.
-            </span>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1, duration: 0.8 }}
+            >
+              <SwooshText text={title} />
+            </motion.div>
             <br />
-            <span className="text-primary">Tänään mennään!</span>
-            <br />
-            <div className="flex flex-col md:flex-row items-center justify-center">
-            <Image
-              src="/pojat-nauttii.jpg"
-              alt="TTHP-logo"
-              width={400}
-              height={400}
-              className="mx-auto mt-4"
-            />
-            <Image
-              src="/big-hand-shot.jpg"
-              alt="TTHP-logo"
-              width={400}
-              height={400}
-              className="mx-auto mt-4"
-            />
-
-            </div>
+            <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.5, duration: 0.8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="flex flex-col md:flex-row items-center justify-center">
+              <Image
+                src="/pojat-nauttii.jpg"
+                alt="TTHP-logo"
+                width={400}
+                height={300}
+                className="mx-auto mt-4 h-auto"
+                loading="eager"
+              />
+              <Image
+                src="/big-hand-shot.jpg"
+                alt="TTHP-logo"
+                width={400}
+                height={300}
+                className="mx-auto mt-4 h-auto"
+              />
+            </motion.div>
           </>
         ) : (
           <>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1, duration: 0.8 }}
-          >
-            <SwooshText text={title} />
-          </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1, duration: 0.8 }}
+            >
+              <SwooshText text={title} />
+            </motion.div>
           </>
         )}
       </h1>

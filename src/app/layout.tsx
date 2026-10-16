@@ -35,6 +35,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="fi"
       className={`dark scheme-dark ${geistSans.variable} ${geistMono.variable} h-full font-sans antialiased`}
     >
+      <head>
+       <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              if ("scrollRestoration" in history) {
+                history.scrollRestoration = "manual";
+              }
+            `,
+          }}
+        />
+      </head>
       <body className="flex min-h-svh flex-col bg-background text-foreground">
         <Header />
         <main className="flex flex-1 items-center justify-center p-5">
