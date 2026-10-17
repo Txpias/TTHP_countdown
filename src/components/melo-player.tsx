@@ -26,7 +26,7 @@ export default function MeloPlayer() {
           currentTrack={melo}
           showEqualizer={true}
           accentColor="var(--foreground)"
-          className={cn(isMobile ? "top-2" : "top-8 right-5", "fixed z-50")}
+          className={cn(isMobile ? "top-0" : "top-8 right-5", "fixed z-50")}
           useCollapsed={isMobile}
         />
       </motion.div>
