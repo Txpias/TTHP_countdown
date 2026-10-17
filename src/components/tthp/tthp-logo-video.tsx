@@ -6,7 +6,7 @@ export function TthpLogoVideo() {
       initial={{ opacity: 0, y: 500 , z: 1000}}
       animate={{ opacity: 1, y: 0 , z: 0 }}
       transition={{ duration: 1 }}
-      className="mx-auto mb-6 mt-4 h-56 w-56 overflow-visible sm:mb-10">
+      className="mx-auto mb-4 mt-8 h-56 w-56 overflow-visible sm:mb-10">
       <video
         className="size-full scale-[1.75] object-cover mix-blend-lighten"
         autoPlay
