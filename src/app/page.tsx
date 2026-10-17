@@ -1,5 +1,11 @@
 import { Countdown } from "@/components/countdown/countdown";
+import MeloPlayer from "@/components/melo-player";
 
-export default async function Home() {
-  return <Countdown />;
+export default function Home() {
+  return (
+    <div>
+       <MeloPlayer /> 
+      <Countdown />
+    </div>
+  );
 }

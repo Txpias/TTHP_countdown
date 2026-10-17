@@ -13,7 +13,7 @@ export function Countdown() {
 
   return (
     <section
-      className=" mx-auto w-full max-w-350 text-center"
+      className="mx-auto w-full max-w-350 text-center"
       aria-labelledby="countdown-heading"
     >
       <TthpLogoVideo />
