@@ -7,7 +7,7 @@ export default function Loading() {
       src="/peukku-alex.jpg"
       alt="Loading..."
       width={400}
-      height={400}
+      height={300}
       />
     </div>
   );

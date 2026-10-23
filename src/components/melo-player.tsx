@@ -3,16 +3,10 @@ import { useMobile } from "@/lib/use-mobile";
 import { Track, MusicPlayer } from "./ui/music-player";
 import { cn } from "@/lib/utils";
 import { motion } from "motion/react";
+import { songs } from "@/data/songs";
 
 export default function MeloPlayer() {
-  const melo: Track = {
-    id: "1",
-    title: "Emperor longsleeve",
-    artist: "Melo",
-    artwork: "/Melo.png",
-    duration: 199,
-    url: "/Emperor.mp3", // local or remote URL
-  };
+  const playlist: Track []= songs();
 
   const isMobile = useMobile();
 
@@ -23,10 +17,11 @@ export default function MeloPlayer() {
           transition={{delay: 2 }}
       >
         <MusicPlayer
-          currentTrack={melo}
+          currentTrack={playlist[0]}
+          queue={playlist}
           showEqualizer={true}
-          accentColor="var(--foreground)"
-          className={cn(isMobile ? "top-0" : "top-8 right-5", "fixed z-50")}
+          accentColor="var(--primary)"
+          className={cn(isMobile ? "top-0" : "top-8 right-5", "fixed z-30")}
           useCollapsed={isMobile}
         />
       </motion.div>

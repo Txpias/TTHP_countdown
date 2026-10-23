@@ -144,11 +144,11 @@ export const MusicPlayer = ({
   const uid = useId();
   const [isPlaying, setIsPlaying] = useState(autoPlay);
   const [currentTime, setCurrentTime] = useState(0);
-  const [volume, setVolume] = useState(75);
+  const [volume, setVolume] = useState(20);
   const [isMuted, setIsMuted] = useState(false);
   const [liked, setLiked] = useState(false);
   const [isShuffled, setIsShuffled] = useState(false);
-  const [repeatMode, setRepeatMode] = useState<"off" | "all" | "one">("one");
+  const [repeatMode, setRepeatMode] = useState<"all" | "one">("one");
   const [mounted, setMounted] = useState(false);
   const [showVolumeSlider, setShowVolumeSlider] = useState(false);
   const [showQueue, setShowQueue] = useState(false);
@@ -164,6 +164,7 @@ export const MusicPlayer = ({
   const isDraggingVolumeRef = useRef(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsCollapsed(useCollapsed);
   }, [useCollapsed]);
 
@@ -438,7 +439,7 @@ export const MusicPlayer = ({
   };
 
   const toggleRepeat = () => {
-    const modes: ("off" | "all" | "one")[] = ["off", "all", "one"];
+    const modes: ("all" | "one")[] = ["all", "one"];
     setRepeatMode(modes[(modes.indexOf(repeatMode) + 1) % modes.length]);
   };
 
@@ -513,13 +514,13 @@ export const MusicPlayer = ({
                 transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
                 className="overflow-hidden rounded-2xl bg-card ring-1 ring-border backdrop-blur-2xl"
               >
-                <div className="flex items-center gap-3 p-2.5">
+                <div className="flex items-center gap-3 p-2">
                   {/* Thumbnail — morphs into artwork (wrapper fixes img layoutId distortion) */}
                   <motion.button
                     whileTap={{ scale: 0.96 }}
                     onClick={() => !useCollapsed && setIsCollapsed(false)}
                     aria-label="Expand player"
-                    className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-lg ring-1 ring-border"
+                    className="size-12 relative shrink-0 overflow-hidden rounded-lg ring-1 ring-border"
                   >
                     <motion.div
                       layoutId={`artwork-${uid}`}
@@ -538,14 +539,14 @@ export const MusicPlayer = ({
                   <motion.button
                     layoutId={`track-info-${uid}`}
                     transition={morphTransition}
-                    onClick={() => setIsCollapsed(false)}
+                    onClick={() => !useCollapsed && setIsCollapsed(false)}
                     aria-label="Expand player"
                     className="flex min-w-0 flex-1 flex-col text-left"
                   >
                     <span className="flex items-center gap-2 truncate text-sm font-semibold text-foreground">
                       <span className="truncate">{track.title}</span>
                       {isPlaying && showEqualizer && (
-                        <span className="flex-shrink-0">
+                        <span className="shrink-0">
                           <WaveBars
                             playing={isPlaying}
                             color={accentColor}
@@ -563,7 +564,7 @@ export const MusicPlayer = ({
                     <span className="text-[10px] tabular-nums text-muted-foreground/60">
                       {formatTime(currentTime)}
                     </span>
-                    <div className="h-1 w-12 overflow-hidden rounded-full bg-muted-foreground/15">
+                    <div className="h-1 w-10 overflow-hidden rounded-full bg-muted-foreground/15">
                       <div
                         className="h-full rounded-full bg-foreground"
                         style={{ width: `${progress}%` }}
@@ -579,7 +580,7 @@ export const MusicPlayer = ({
                     aria-label={isPlaying ? "Pause" : "Play"}
                     variant="ghost"
                     size="icon"
-                    className="h-9 w-9 flex-shrink-0 rounded-full bg-primary-foreground text-primary ring-1 ring-border hover:bg-primary-foreground/90"
+                    className="size-8 shrink-0 rounded-full bg-primary-foreground text-primary ring-1 ring-border hover:bg-primary-foreground/90"
                   >
                     {isPlaying ? (
                       <Pause className="h-4 w-4 fill-primary" />
@@ -595,11 +596,12 @@ export const MusicPlayer = ({
                       size="icon"
                       onClick={() => setIsCollapsed(false)}
                       aria-label="Expand player"
-                      className="h-8 w-8 flex-shrink-0 rounded-full text-muted-foreground hover:bg-muted-foreground/10 hover:text-foreground"
+                      className="size-8 shrink-0 rounded-full text-muted-foreground hover:bg-muted-foreground/10 hover:text-foreground"
                     >
                       <ChevronUp className="h-4 w-4" />
                     </MotionButton>
                   ) : (
+                    <>
                     <MotionButton
                       whileTap={{ scale: 0.85 }}
                       variant="ghost"
@@ -607,10 +609,31 @@ export const MusicPlayer = ({
                       onClick={() => skipTrack("next")}
                       disabled={queue.length === 0}
                       aria-label="Next track"
-                      className="h-8 w-8 rounded-full text-foreground hover:bg-muted-foreground/10"
+                      className="size-4 rounded-full text-foreground hover:bg-muted-foreground/10"
                     >
-                      <SkipForward className="h-3.5 w-3.5 fill-current" />
+                      <SkipForward className="size-4 fill-current" />
                     </MotionButton>
+                    <MotionButton
+                          whileTap={{ scale: 0.85 }}
+                          variant="ghost"
+                          size="icon"
+                          onClick={toggleRepeat}
+                          aria-label={repeatLabel}
+                          style={
+                            repeatMode === "one" || repeatMode === "all"
+                              ? { color: accentColor }
+                              : undefined
+                          }
+                          className="size-4 rounded-full text-muted-foreground hover:bg-transparent hover:text-foreground"
+                        >
+                          {repeatMode === "one" ? (
+                            <Repeat1 className="size-4" />
+                          ) : (
+                            <Repeat className="size-4" />
+                          )}
+                        </MotionButton>
+                    
+                    </>
                   )}
                 </div>
               </motion.div>
@@ -916,7 +939,7 @@ export const MusicPlayer = ({
                           onClick={toggleRepeat}
                           aria-label={repeatLabel}
                           style={
-                            repeatMode !== "off"
+                            repeatMode === "one" || repeatMode === "all"
                               ? { color: accentColor }
                               : undefined
                           }

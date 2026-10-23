@@ -8,7 +8,7 @@ import { useMobile } from "@/lib/use-mobile";
 export default function Header() {
   const isMobile = useMobile();
   return (
-    <motion.header className="flex flex-1 w-full pl-5 py-0 sm:py-5 sm:pl-10 my-0 items-center justify-between sticky top-0 z-50">
+    <motion.header className="flex flex-1 w-full pl-5 py-0 sm:py-5 sm:pl-10 my-0 items-center justify-between sticky top-0 z-30">
       {!isMobile && 
       <Link
         className="inline-flex items-center gap-2.5 text-[#f5f7fa] no-underline"
