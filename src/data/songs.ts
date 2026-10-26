@@ -12,11 +12,26 @@ export function songs() {
           },
           {
             id: "2",
+            title: "Rakkaus ei asu täällä",
+            artist: "Melo",
+            artwork: "/songs/Melo.png",
+            duration: 183,
+            url: "/songs/meloRakkaus.mp3",
+          },
+          {
+            id: "3",
             title: "Flute tune",
             artist: "Jaycut",
             artwork: "/songs/flute.png",
             duration: 323,
             url: "/songs/flutetune.mp3",
+          }, {
+            id: "4",
+            title: "Kuusamo",
+            artist: "Danny",
+            artwork: "/songs/kuusamo.png",
+            duration: 266,
+            url: "/songs/kuusamo.mp3",
           }
     ] as Track[];
 }
