@@ -63,6 +63,7 @@ export interface MusicPlayerProps {
   onTrackEnd?: () => void;
   onTrackChange?: (track: Track, index: number) => void;
   onVolumeChange?: (volume: number) => void;
+  onLikedChange?: (liked: boolean) => void;
 }
 
 const defaultTrack: Track = {
@@ -140,6 +141,7 @@ export const MusicPlayer = ({
   onTrackEnd,
   onTrackChange,
   onVolumeChange,
+  onLikedChange,
 }: MusicPlayerProps) => {
   const uid = useId();
   const [isPlaying, setIsPlaying] = useState(autoPlay);
@@ -830,7 +832,7 @@ export const MusicPlayer = ({
                         whileTap={{ scale: 0.8 }}
                         variant="ghost"
                         size="icon"
-                        onClick={() => setLiked(!liked)}
+                        onClick={() => {setLiked(!liked); onLikedChange?.(!liked);}}
                         aria-label={
                           liked
                             ? "Remove from Liked Songs"
@@ -877,7 +879,7 @@ export const MusicPlayer = ({
                           whileTap={{ scale: 0.85 }}
                           variant="ghost"
                           size="icon"
-                          onClick={() => skipTrack("prev")}
+                          onClick={() => {skipTrack("prev"); setLiked(false);}}
                           disabled={queue.length === 0}
                           aria-label="Previous track"
                           className="h-8 w-8 rounded-full text-foreground hover:bg-muted-foreground/10"
@@ -925,7 +927,7 @@ export const MusicPlayer = ({
                           whileTap={{ scale: 0.85 }}
                           variant="ghost"
                           size="icon"
-                          onClick={() => skipTrack("next")}
+                          onClick={() => {skipTrack("next"); setLiked(false);}}
                           disabled={queue.length === 0}
                           aria-label="Next track"
                           className="h-8 w-8 rounded-full text-foreground hover:bg-muted-foreground/10"
@@ -980,7 +982,7 @@ export const MusicPlayer = ({
                       animate={{ opacity: 1, y: 0, height: "auto" }}
                       exit={{ opacity: 0, y: -8, height: 0 }}
                       transition={{ duration: 0.3, ease: "easeOut" }}
-                      className="mt-3 overflow-x-hidden overflow-y-auto rounded-3xl border border-border bg-card/80 backdrop-blur-2xl"
+                      className="mt-3 overflow-hidden rounded-3xl border border-border bg-card/80 backdrop-blur-2xl"
                     >
                       <div className="p-5">
                         <div className="mb-3 flex items-center justify-between">
@@ -997,7 +999,7 @@ export const MusicPlayer = ({
                             <X className="h-4 w-4" />
                           </Button>
                         </div>
-                        <ScrollArea className="max-h-64 pr-1">
+                        <ScrollArea className="h-64 pr-1">
                           <div className="space-y-1">
                             {queue.map((qt, index) => {
                               const active = index === activeIndex;
