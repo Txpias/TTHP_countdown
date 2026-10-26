@@ -31,7 +31,7 @@ export function songs() {
             artist: "Danny",
             artwork: "/songs/kuusamo.png",
             duration: 266,
-            url: "/songs/kuusamo.mp3",
+            url: "/songs/Kuusamo.mp3",
           },
           {
             id: "5",
