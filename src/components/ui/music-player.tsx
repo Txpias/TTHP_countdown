@@ -980,7 +980,7 @@ export const MusicPlayer = ({
                       animate={{ opacity: 1, y: 0, height: "auto" }}
                       exit={{ opacity: 0, y: -8, height: 0 }}
                       transition={{ duration: 0.3, ease: "easeOut" }}
-                      className="mt-3 overflow-hidden rounded-3xl border border-border bg-card/80 backdrop-blur-2xl"
+                      className="mt-3 overflow-x-hidden overflow-y-auto rounded-3xl border border-border bg-card/80 backdrop-blur-2xl"
                     >
                       <div className="p-5">
                         <div className="mb-3 flex items-center justify-between">

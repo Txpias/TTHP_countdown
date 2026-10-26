@@ -32,6 +32,14 @@ export function songs() {
             artwork: "/songs/kuusamo.png",
             duration: 266,
             url: "/songs/kuusamo.mp3",
+          },
+          {
+            id: "5",
+            title: "Tästä se lähtee!",
+            artist: "Nyrkkitappelu",
+            artwork: "/songs/tästä-se-lähtee.png",
+            duration: 152,
+            url: "/songs/tästä-se-lähtee!.mp3",
           }
     ] as Track[];
 }
