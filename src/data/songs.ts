@@ -40,6 +40,13 @@ export function songs() {
             artwork: "/songs/tästä-se-lähtee.png",
             duration: 152,
             url: "/songs/tästä-se-lähtee!.mp3",
+          },{
+            id: "6",
+            title: "Dream",
+            artist: "Mansa",
+            artwork: "/songs/mansa-dream.png",
+            duration: 131,
+            url: "/songs/mansa-dream.mp3",
           }
     ] as Track[];
 }
