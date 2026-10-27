@@ -37,7 +37,7 @@ export default function MeloPlayer() {
           useCollapsed={isMobile}
           onLikedChange={handleLikedChange}
           onTrackChange={(track, index) => {
-            setShowToast(false);
+            //setShowToast(false);
           }}
         />
       </motion.div>
