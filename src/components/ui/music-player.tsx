@@ -462,6 +462,8 @@ export const MusicPlayer = ({
     setActiveIndex(next);
     resetTime();
     onTrackChange?.(queue[next], next);
+    setLiked(false);
+    onLikedChange?.(false);
   };
 
   const selectFromQueue = (t: Track, i: number) => {
@@ -469,6 +471,8 @@ export const MusicPlayer = ({
     resetTime();
     onTrackChange?.(t, i);
     setShowQueue(false);
+    setLiked(false);
+    onLikedChange?.(false);
   };
 
   const progress = useMemo(
