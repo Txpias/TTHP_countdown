@@ -14,10 +14,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ensilumet Countdown",
+  title: "TTHP Countdown",
   description:
-    "Seuraa kuinka monta päivää on jäljellä ennen kuin Rukalla räjähtää!",
-  applicationName: "Ruka ensilumet Countdown",
+    "Seuraa kuinka monta päivää on jäljellä seuraavaan TTHP-tapahtumaan!",
+  applicationName: "TTHP Countdown",
   icons: {
     icon: "/tthp-logo.svg",
   },
