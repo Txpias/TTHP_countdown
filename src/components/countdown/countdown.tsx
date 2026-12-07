@@ -1,6 +1,6 @@
 "use client";
 
-import { DEFAULT_COUNTDOWN } from "@/lib/countdown";
+import { BASSLINES_COUNTDOWN } from "@/lib/countdown";
 import { CountdownDate } from "./countdown-date";
 import { CountdownHero } from "./countdown-hero";
 import { CountdownTimer } from "./countdown-timer";
@@ -8,7 +8,8 @@ import { useCountdown } from "./use-countdown";
 import { TthpLogoVideo } from "../tthp/tthp-logo-video";
 
 export function Countdown() {
-  const remaining = useCountdown(DEFAULT_COUNTDOWN.targetDate);
+  const { title, targetDate } = BASSLINES_COUNTDOWN;
+  const remaining = useCountdown(targetDate);
   const completed = remaining?.isComplete ?? false;
 
   return (
@@ -17,9 +18,9 @@ export function Countdown() {
       aria-labelledby="countdown-heading"
     >
       <TthpLogoVideo />
-      <CountdownHero title={DEFAULT_COUNTDOWN.title} completed={completed} />
+      <CountdownHero title={title} completed={completed} />
       <CountdownTimer remaining={remaining} />
-      <CountdownDate targetDate={DEFAULT_COUNTDOWN.targetDate} />
+      <CountdownDate targetDate={targetDate} />
       <div role="status" className="sr-only">
         {completed ? "Ajastin on päättynyt. Odotus on ohi." : ""}
       </div>

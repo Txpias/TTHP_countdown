@@ -4,6 +4,12 @@ export const DEFAULT_COUNTDOWN = {
   targetDate: "2026-11-18T09:00:00+02:00",
 };
 
+export const BASSLINES_COUNTDOWN = {
+  title: "Basslines 2027",
+  targetDate: "2027-02-18T16:00:00+02:00",
+};
+
+
 export function getTimeRemaining(target: string, now: number) {
   const timestamp = Date.parse(target);
   const totalSeconds = Number.isFinite(timestamp)
