@@ -7,7 +7,11 @@ import { motion } from "motion/react";
 import { songs } from "@/data/songs";
 import Toast from "./toast";
 
-export default function MeloPlayer() {
+type MeloPlayerProps = {
+  collapse?: boolean;
+}
+
+export default function MeloPlayer({ collapse }: MeloPlayerProps) {
   const playlist: Track []= songs();
 
   const isMobile = useMobile();
@@ -34,14 +38,14 @@ export default function MeloPlayer() {
           showEqualizer={true}
           accentColor="var(--primary)"
           className={cn(isMobile ? "top-0" : "top-8 right-5", "fixed z-30")}
-          useCollapsed={isMobile}
+          useCollapsed={isMobile || collapse}
           onLikedChange={handleLikedChange}
           onTrackChange={(track, index) => {
             //setShowToast(false);
           }}
         />
       </motion.div>
-      <Toast visible={showToast && !isMobile} />
+      <Toast visible={showToast && !isMobile && !collapse} />
       </>
     );
 }

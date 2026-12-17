@@ -24,11 +24,11 @@ export function CountdownTimer({ remaining }: CountdownTimerProps) {
         transition={{ delay: 1, duration: 0.8 }}
       className="mb-3 flex items-center justify-between px-px">
         <span className="font-mono text-sm tracking-[1px] text-[#97a2b4] sm:text-xl sm:tracking-[1.25px]">
-          {completed ? "SEKOILU ALKANUT! 🔥" : "TAPAHTUMAAN AIKAA JÄLJELLÄ 😈"}
+          {completed ? "Ravit alkanut! 🔥" : "TAPAHTUMAAN AIKAA JÄLJELLÄ 🏇"}
         </span>
         <span className="inline-flex items-center gap-1.75 font-mono text-[8px] tracking-[1px] text-[#68a9ff] sm:text-xl sm:tracking-[1.25px] animate-pulse!">
           <span className="size-1.25 rounded-full bg-[#68a9ff]" />
-          {completed ? "MENNÄÄ🔥" : "LIVE"}
+          {completed ? "LAUKKAA🐴" : "LIVE"}
         </span>
       </motion.div>
 

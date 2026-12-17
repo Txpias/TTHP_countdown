@@ -4,7 +4,7 @@ import MeloPlayer from "@/components/melo-player";
 export default function Home() {
   return (
     <div>
-       <MeloPlayer /> 
+       <MeloPlayer collapse={true} />
       <Countdown />
     </div>
   );
