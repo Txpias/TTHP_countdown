@@ -4,10 +4,10 @@ import { CountdownDate } from "./countdown-date";
 import { CountdownHero } from "./countdown-hero";
 import { CountdownTimer } from "./countdown-timer";
 import { useCountdown } from "./use-countdown";
-import { BASSLINES_COUNTDOWN, RAVI_COUNTDOWN } from "@/data/events";
+import { EVENTS } from "@/data/events";
 
 export function Countdown() {
-  const { title, targetDate } = RAVI_COUNTDOWN;
+  const { title, targetDate } = EVENTS.RAVI;
   const remaining = useCountdown(targetDate);
   const completed = remaining?.isComplete ?? false;
 
