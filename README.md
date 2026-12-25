@@ -1,74 +1,48 @@
-# Ensilumet Countdown
+# TTHP Countdown
 
-Suomenkielinen countdown-sivu TTHP:n Ensilumet-tapahtumaa varten. Toteutus käyttää Next.js App Routeria, Reactia, TypeScriptiä, Tailwind CSS:ää ja Motionia.
+[**Avaa TTHP Countdown Vercelissä**](https://tthp-countdown.vercel.app/)
 
-## Käynnistäminen
+TTHP Countdown näyttää, kuinka monta päivää, tuntia, minuuttia ja sekuntia on jäljellä valitun tapahtuman alkuun. Päivämäärä ja kellonaika näkyvät aina Suomen ajassa. Kun tapahtuma alkaa, laskuri jää nollaan ja sivu näyttää aloitusviestin ja kuvat.
 
-Vaatimukset:
+Sivu on toteutettu Next.jsin App Routerilla, Reactilla ja TypeScriptillä. Tyyleihin käytetään Tailwind CSS:ää ja animaatioihin Motionia.
 
-- Node.js 22 tai uudempi
-- pnpm 9
+## Paikallinen kehitys
 
-Asenna riippuvuudet ja käynnistä kehityspalvelin:
+Suositeltu kehitysympäristö on Node.js 22.18 tai uudempi ja pnpm 9.15.3. Asenna riippuvuudet ja käynnistä kehityspalvelin projektin juuressa.
 
 ```sh
 pnpm install
 pnpm dev
 ```
 
-Sovellus avautuu osoitteessa [http://localhost:3000](http://localhost:3000).
+Avaa [localhost:3000](http://localhost:3000).
 
-## Otsikon ja tavoiteajan muuttaminen
+## Tapahtuman vaihtaminen
 
-Ajastimen asetukset määritetään suoraan tiedostossa `src/lib/countdown.ts`:
+1. Avaa [src/data/events.ts](src/data/events.ts). Valitse olemassa oleva tapahtuma tai lisää uusi. Kenttä `title` määrää otsikon ja `targetDate` tapahtuman alkamisajan.
+2. Avaa [countdown.tsx](src/components/countdown/countdown.tsx). Etsi `const { title, targetDate }` ja vaihda yhtäläisyysmerkin oikealle puolelle valitsemasi tapahtuma. Päivitä tarvittaessa myös `import`-rivi.
+3. Tarkista myös [otsikko ja kuvat](src/components/countdown/countdown-hero.tsx) sekä [laskurin tekstit](src/components/countdown/countdown-timer.tsx). Ravikuvat ja aloitusviesti on määritetty erikseen, joten ne eivät vaihdu tapahtuman mukana.
 
-```ts
-export const DEFAULT_COUNTDOWN = {
-  title: "Ensilumet 2026",
-  targetDate: "2026-11-18T00:00:00+02:00",
-};
-```
+Esimerkiksi Ravisitsien alkuaika 22.1.2027 klo 18.00 Suomen aikaa kirjoitetaan muodossa `2027-01-22T18:00:00+02:00`. Käytä tapahtumapäivän mukaista UTC-poikkeamaa, talvella `+02:00` ja kesällä `+03:00`.
 
-`targetDate` on ISO 8601 -aikaleima. Käytä Suomen talviajalle aikavyöhykettä `+02:00`, kesäajalle `+03:00` tai UTC-ajalle `Z`.
+## Keskeiset tiedostot
 
-Sovellus ei käytä localStoragea eikä sisällä käyttöliittymää päivämäärän muuttamiseen. Julkaistu otsikko ja tavoiteaika tulevat aina lähdekoodista.
+| Osa | Tiedostot |
+| --- | --- |
+| Ajan laskenta ja päivitys | [countdown.ts](src/lib/countdown.ts) ja [use-countdown.ts](src/components/countdown/use-countdown.ts) |
+| Päivämäärän ja kellonajan esitystapa | [countdown-date.tsx](src/components/countdown/countdown-date.tsx) |
+| Ravihevoset ja pyörivä TTHP-logo | [ravi-hero.tsx](src/components/heros/ravi-hero.tsx) ja [tthp-logo-video.tsx](src/components/tthp/tthp-logo-video.tsx) |
+| Musiikkisoitin ja soittolista | [melo-player.tsx](src/components/melo-player.tsx), [songs.ts](src/data/songs.ts) ja [public/songs](public/songs) |
+| Sivun nimi, kuvaus ja hakukoneasetukset | [layout.tsx](src/app/layout.tsx) |
 
-## Video ja logo
+Laskuri vertaa tavoiteaikaa laitteen kelloon kerran sekunnissa ja aina välilehden näkyvyyden muuttuessa. Näin aika päivittyy heti, kun palaat taustalla olleelle välilehdelle.
 
-Pyörivä TTHP-logo renderöidään komponentissa `src/components/tthp-logo-video.tsx`. Selain yrittää käyttää tiedostoja tässä järjestyksessä:
+## Tarkistukset ja tuotantoajo
 
-1. `public/TTHP_logo_chrome_pyoriva-transparent.webm` – läpinäkyvä ensisijainen versio
-2. `public/TTHP_logo_chrome_pyoriva.mp4` – H.264-varaversio
-3. `public/TTHP_logo_chrome_pyoriva.mov` – alkuperäinen varaversio
-
-Video käynnistyy automaattisesti ilman ääntä ja toistuu jatkuvasti. Sen näkyvää kokoa säädetään wrapperin `h-*`- ja `w-*`-luokilla. Videon sisäistä zoomausta säädetään `scale-*`-luokalla.
-
-Staattinen TTHP-logo sijaitsee tiedostossa `public/tthp-logo.svg`. Sama tiedosto toimii myös faviconina.
-
-## Projektin rakenne
-
-- `src/app` – sivu, layout, metadata, loading-näkymä ja globaalit tyylit
-- `src/components/countdown` – countdownin otsikko, numerolaskuri, päivämäärä ja päivityshookki
-- `src/components/tthp-logo-video.tsx` – animoitu videologo
-- `src/components/header.tsx` – sivun header
-- `src/components/ui` – yleiset käyttöliittymäkomponentit
-- `src/lib/countdown.ts` – tavoiteaika ja jäljellä olevan ajan laskenta
-- `public` – kuvat, SVG-logo ja videot
-- `tests` – countdown-laskennan testit
-
-Ajastin lasketaan jokaisella päivityksellä absoluuttisesta tavoiteajasta. Selain ei vähennä aikaa omasta aiemmasta arvostaan, joten välilehden taustalla pitäminen ei siirrä tavoitehetkeä. Kun tavoiteaika saavutetaan, arvot pysyvät nollassa ja käyttöliittymä siirtyy valmistumistilaan.
-
-## Komennot
-
-```sh
-pnpm dev        # kehityspalvelin
-pnpm lint       # ESLint
-pnpm typecheck  # Next.js-reittityypit ja TypeScript
-pnpm test       # countdownin yksikkötestit
-pnpm build      # production-build
-pnpm start      # production-palvelin
-```
-
-## Julkaisu
-
-Hakukoneindeksointi on tällä hetkellä poistettu käytöstä `src/app/layout.tsx`-tiedoston metadatassa. Muuta `robots`-asetusta ennen julkaisua, jos sivun halutaan löytyvän hakukoneista.
+| Komento | Toiminto |
+| --- | --- |
+| `pnpm lint` | Tarkistaa lähdekoodin ESLintillä. |
+| `pnpm typecheck` | Luo Next.jsin reittityypit ja tarkistaa TypeScript-tyypit. |
+| `pnpm test` | Käynnistää [ajanlaskennan yksikkötestit](tests/countdown.test.mjs). |
+| `pnpm build` | Kääntää tuotantoversion. Käännös lataa Geist-fontit Google Fontsista. |
+| `pnpm start` | Käynnistää paikallisen tuotantopalvelimen käännöksen jälkeen. |
